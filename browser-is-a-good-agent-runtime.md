@@ -1,4 +1,4 @@
-# The Browser Is a Good Harnessment Runtime for Human-in-the-Loop Agents
+# 🌐 The Browser Is a Good Harnessment Runtime for Human-in-the-Loop Agents
 
 The browser is not the best place to run every agent. It is, however, an
 excellent place to run agents whose work should stay connected to a person:
@@ -27,22 +27,22 @@ in a tab.
 The browser is the interactive workbench; it does not have to own every
 computation in the workflow.
 
-## Three technologies, three different jobs
+## 🧭 Three technologies, three different jobs
 
 WebAssembly, WebMCP, and WebGPU strengthen the browser-agent story in different
 ways. They are complementary, not interchangeable:
 
 | Technology | What it contributes | Why it matters to an agent | Important boundary |
 | --- | --- | --- | --- |
-| **WebAssembly (Wasm)** | A portable format for running compiled code inside a browser runtime | Makes substantial client-side compute and language runtimes practical, including notebook-style analysis | It is not unrestricted system access; memory, threading, package availability, and host APIs remain constraints |
-| **WebMCP** | An emerging way for web pages to expose structured tools to agents | Lets an agent call page-provided functions instead of relying only on brittle UI interpretation or a separate backend tool service | The specification and browser support are still evolving; exposed functions execute with the registering page's authority |
-| **WebGPU** | Browser access to modern graphics and general-purpose GPU computation | Can accelerate suitable workloads such as local inference, image processing, and numerical operations | It is optional and hardware-dependent; browser support and performance vary, and Wasm does not automatically gain GPU access |
+| **🧮 WebAssembly (Wasm)** | A portable format for running compiled code inside a browser runtime | Makes substantial client-side compute and language runtimes practical, including notebook-style analysis | It is not unrestricted system access; memory, threading, package availability, and host APIs remain constraints |
+| **🔌 WebMCP** | An emerging way for web pages to expose structured tools to agents | Lets an agent call page-provided functions instead of relying only on brittle UI interpretation or a separate backend tool service | The specification and browser support are still evolving; exposed functions execute with the registering page's authority |
+| **⚡ WebGPU** | Browser access to modern graphics and general-purpose GPU computation | Can accelerate suitable workloads such as local inference, image processing, and numerical operations | It is optional and hardware-dependent; browser support and performance vary, and Wasm does not automatically gain GPU access |
 
 In short: **Wasm is a compute substrate, WebMCP is a tool interface, and
 WebGPU is an optional accelerator.** None of them replaces the agent harness,
 the user interface, or the user's judgment.
 
-### WebAssembly makes local work practical
+### 🧮 WebAssembly makes local work practical
 
 WebAssembly allows compiled modules to run through the browser's Wasm engine,
 often at speeds suitable for interactive workloads. Language runtimes and
@@ -60,7 +60,7 @@ and device capacity still shape what is practical. For large or durable jobs,
 the agent should be able to delegate rather than pretending the browser has no
 limits.
 
-### WebMCP could connect agents to application tools
+### 🔌 WebMCP could connect agents to application tools
 
 WebMCP explores a structured tool surface for web pages: an application can
 describe and register functions that an agent can discover and invoke. This
@@ -84,7 +84,7 @@ still be manipulated into taking an action the user did not intend. Applications
 should expose narrow tools, make consequential effects visible, and keep
 confirmation and untrusted-content handling in the agent harness.
 
-### WebGPU is an optional accelerator
+### ⚡ WebGPU is an optional accelerator
 
 WebGPU provides a modern browser API for graphics and general-purpose GPU
 compute. When a compatible browser, device, and application support it, an agent
@@ -99,7 +99,7 @@ are separate technologies that an application may coordinate; the presence of
 a Wasm runtime alone does not grant access to the GPU. Use capability detection
 and retain a CPU or remote fallback where the task needs to work broadly.
 
-## Start with the work, not the runtime
+## 🧩 Start with the work, not the runtime
 
 **Runtime here means the whole operating environment for the agent, not just
 the browser UI and not merely model code running in a tab.** It includes the
@@ -156,7 +156,7 @@ and fits within its constraints.
   | Lifecycle | Tied to a user session and client availability | Better suited to durable background execution |
   | Distribution | Opens through a web application with little client setup | May require provisioning, installation, or managed services |
 
-## Human-in-the-loop is a first-class mode
+## 🤝 Human-in-the-loop is a first-class mode
 
 People often use “human in the loop” to describe an approval step added to an
 otherwise autonomous system. In many workflows, the person is not an
@@ -178,7 +178,7 @@ what requires confirmation, and how the user can inspect or undo the result.
 For code execution in particular, review-before-execute can be more valuable
 than hiding execution behind a remote service.
 
-## The browser contributes useful boundaries, not complete security
+## 🛡️ The browser contributes useful boundaries, not complete security
 
 Browser isolation is a meaningful architectural property. A web application
 does not ordinarily receive arbitrary filesystem or process access just
@@ -208,7 +208,7 @@ only when the person can meaningfully understand and control what is happening.
 | Agent harness | Treat untrusted content carefully; enforce review and confirmation rules | That every model decision is correct |
 | Person | Supply judgment, context, and approval where needed | A substitute for sound technical boundaries |
 
-## Know when to use something else
+## 🧭 Know when to use something else
 
 Browser execution is not a universal substitute for servers or native
 applications. Use the following as a placement guide:
@@ -233,7 +233,7 @@ client-side work in the browser; send heavy or durable jobs to an appropriate
 service; and make the boundary clear to users. The browser can be the agent's
 workbench without being the only runtime in the system.
 
-## DataX.now as an example
+## 📊 DataX.now as an example
 
 DataX.now explores this browser-native workbench for data agents. Its JupyterLite
 foundation brings a computational environment into the user's browser, where
@@ -262,7 +262,7 @@ data-focused work where users benefit from immediate access, inspectable
 results, and a shared path from expert-created capability to colleague use.
 It is not evidence that every enterprise workload should move into a browser.
 
-## Coding agents can run in a browser too
+## 💻 Coding agents can run in a browser too
 
 Coding agents are not excluded from this model. They can run in a browser when
 their harness has useful workspace and tool capabilities there, even though a
@@ -285,7 +285,7 @@ keep browser-compatible work in the browser, and provide an explicit
 controlled or delegated runtime for operations that require shell access,
 large repositories, or durable background execution.
 
-## A practical design test
+## ✅ A practical design test
 
 The browser is a good runtime for an agent when the answers to these questions
 are mostly yes:
